@@ -5,7 +5,7 @@ Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.1.0 |
+| version | 0.1.1 |
 | category | dev |
 | bin | `batpak` |
 | depends | [argp][] |

@@ -1136,12 +1136,17 @@
 @rem This file is a batpak pack: run it, or run it with --batpak-info.
 @setlocal EnableExtensions DisableDelayedExpansion
 @set "bps.me=%~f0"&@set "bps.do=run"&@set "bps.sel="&@set "bps.dd="&@set "bps.err="&@set "bps.rc=0"&@set "bps.run="
-  @if /i "%~1" == "--batpak-where" (@set "bps.do=where"&@set "bps.sel=%~2")
-  @if /i "%~1" == "--batpak-extract" (@set "bps.do=extract")
-  @if /i "%~1" == "--batpak-extract" @if /i "%~2" == "-d" (@set "bps.dd=%~f3")
+  @if /i "%~1" == "--batpak-where" (@set "bps.do=where"&@goto :bps.opt2)
+  @if /i "%~1" == "--batpak-extract" (@set "bps.do=extract"&@goto :bps.opt2)
   @if /i "%~1" == "--batpak-verify" (@set "bps.do=verify")
   @if /i "%~1" == "--batpak-gc" (@set "bps.do=gc")
   @if /i "%~1" == "--batpak-info" (@set "bps.do=info")
+@goto :bps.opts
+  :bps.opt2
+  @rem The second and third arguments are read only here, so payload arguments with quotes never reach a parsed line.
+  @if "%bps.do%" == "where" (@set "bps.sel=%~2")
+  @if "%bps.do%" == "extract" @if /i "%~2" == "-d" (@set "bps.dd=%~f3")
+  :bps.opts
   @if defined BATPAK (@set "bps.do=%BATPAK%")
 @call :bps.load
   @if NOT defined bps.err @if /i "%bps.do%" == "info" (@call :bps.info&@exit /b 0)

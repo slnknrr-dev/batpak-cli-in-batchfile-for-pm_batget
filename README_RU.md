@@ -5,7 +5,7 @@
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.1.0 |
+| version | 0.1.1 |
 | category | dev |
 | bin | `batpak` |
 | depends | [argp][] |
