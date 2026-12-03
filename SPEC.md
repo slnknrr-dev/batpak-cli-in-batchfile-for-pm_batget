@@ -313,10 +313,10 @@ A running pack returns the exit code of its payload; its own errors use codes 3 
 
 ## 10. batget integration
 
-Two changes to batget:
+Two changes to batget, both made in banix 0.1.3:
 
-1. **Repository names.** batget finds only `*-in-batchfile-for-pm_batget`. A package written in another language and shipped as a pack, such as `ash-cli-in-vbscript-for-pm_batget`, needs the filter widened to `*-in-*-for-pm_batget`.
-2. **Release assets.** A pack is a build output and is not committed. A package record field such as `asset=ash.bat` makes batget download `releases/download/<tag>/<asset>` and check it against the release's `SHA256SUMS`, as it already does for tagged installs.
+1. **Repository names.** batget finds only `*-in-batchfile-for-pm_batget`. A package written in another language and shipped as a pack, such as `ash-cli-in-vbscript-for-pm_batget`, needed the filter widened; batget now takes every `*-for-pm_batget`.
+2. **Release assets.** A pack is a build output and is not committed. The record field `asset | ash.bat` makes batget download `releases/download/<tag>/<asset>` and check it against the release's `SHA256SUMS`, as it already does for tagged installs.
 
 Release flow: sources → `batpak apply ash.bat batpak.ini` in CI → `ash.bat` and `SHA256SUMS` attached to the release → `batget install ash`.
 
