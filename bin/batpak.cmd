@@ -145,7 +145,7 @@
 
 @rem arg: --version
 :arg[--version]
-@echo %~n0 (banix) 0.1.0
+@echo %~n0 (banix) 0.1.2
 @goto .argp.stop
 
 @rem main(): N in env:ERRORLEVEL
@@ -1136,6 +1136,8 @@
 @rem This file is a batpak pack: run it, or run it with --batpak-info.
 @setlocal EnableExtensions DisableDelayedExpansion
 @set "bps.me=%~f0"&@set "bps.do=run"&@set "bps.sel="&@set "bps.dd="&@set "bps.err="&@set "bps.rc=0"&@set "bps.run="
+  @rem Called by a path without its extension, %~f0 has none either.
+  @if NOT exist "%bps.me%" (@for %%E in (.bat .cmd) do @if exist "%~f0%%E" @set "bps.me=%~f0%%E")
   @if /i "%~1" == "--batpak-where" (@set "bps.do=where"&@goto :bps.opt2)
   @if /i "%~1" == "--batpak-extract" (@set "bps.do=extract"&@goto :bps.opt2)
   @if /i "%~1" == "--batpak-verify" (@set "bps.do=verify")

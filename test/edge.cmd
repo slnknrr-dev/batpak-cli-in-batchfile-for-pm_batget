@@ -23,6 +23,9 @@ echo rc %errorlevel%
 echo == a second argument with quotes reaches the payload
 call "%P%" -c "say ""hi"" & more"
 echo rc %errorlevel%
+echo == called by a path without the extension
+call "%D%\my pack" plain
+echo rc %errorlevel%
 if exist "%D%\side\empty.dat" (echo ok empty file in {here}\side) else (echo FAIL empty file missing)
 if exist "%TEMP%\batpak\mine\1.0\mine-data.bin" (echo ok data in {tmp} as {name}-{stem}{ext}) else (echo FAIL data missing)
 echo == a changed cached file is unpacked again with check=hash

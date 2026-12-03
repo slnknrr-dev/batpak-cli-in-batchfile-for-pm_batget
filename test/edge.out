@@ -11,6 +11,9 @@ rc 0
 == a second argument with quotes reaches the payload
 run.cmd got -c "say ""hi"" & more"
 rc 0
+== called by a path without the extension
+run.cmd got plain
+rc 0
 ok empty file in {here}\side
 ok data in {tmp} as {name}-{stem}{ext}
 == a changed cached file is unpacked again with check=hash
