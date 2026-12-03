@@ -1,0 +1,24 @@
+added run.cmd@1.0
+rc 0
+added empty.dat@1.0
+added data.bin@1.0
+* text          22 run.cmd@1.0  {cache}\{path}
+  cab            0 empty.dat@1.0  {here}\side\{file}
+  cab           12 data.bin@1.0  {tmp}\{name}-{stem}{ext}
+== run
+run.cmd got one "two three"
+rc 0
+ok empty file in {here}\side
+ok data in {tmp} as {name}-{stem}{ext}
+== a changed cached file is unpacked again with check=hash
+run.cmd got again
+== extract -d
+rc 0
+empty.dat
+mine-data.bin
+run.cmd
+== the pack verifies its cache
+rc 0
+== no default tag
+my pack: the pack has no default tag; set one with: batpak tag PACK default TAG
+rc 4

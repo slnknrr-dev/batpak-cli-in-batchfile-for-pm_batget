@@ -1,0 +1,54 @@
+== mv
+rc 0
+== set
+rc 0
+* text          27 hi.vbs@v1  {cache}\{path}
+  text          12 docs/notes.txt@v1  {cache}\{path}
+  raw           12 data.bin@v1  {cache}\{stem}-{tag}{ext}
+== update from the saved source path
+updated hi.vbs@v1
+rc 0
+src      src/hi.vbs
+method   text
+size     55
+this is v1
+v1, updated
+batpak: data.bin@v1 has no saved source path; give SRC
+rc 1
+== tags
+rc 0
+updated hi.vbs@v2
+* v1 (3 entries)
+  v2 (3 entries)
+hi.vbs@v1
+docs/notes.txt@v1
+data.bin@v1
+hi.vbs@v2
+docs/notes.txt@v2
+data.bin@v2
+entries  6
+blocks   4
+this is v2
+rc 0
+ok gc removed v1
+batpak: v2 is the default tag; use -y to remove it anyway
+rc 4
+* v2 (3 entries)
+== rm
+removed docs/notes.txt@v2
+batpak: nothing* matches no entry
+rc 1
+hi.vbs@v2
+data.bin@v2
+== conflicts
+rc 4
+hi.vbs@v2
+WScript.Echo "this is v2"
+batpak: no tag zz; make it with: batpak tag PACK add zz
+rc 1
+batpak: -e marks one entry, but 2 entries match
+Try 'batpak --help' for more information.
+rc 2
+== verify
+all blocks match
+rc 0

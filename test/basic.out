@@ -1,0 +1,81 @@
+== pack
+added hi.vbs@v1
+rc 0
+== add a folder, skipping *.dat
+added lib/notes.txt@v1
+added lib/sub/blob.bin@v1
+rc 0
+== add an exe as raw
+added who.exe@v1
+rc 0
+== ls
+hi.vbs@v1
+lib/notes.txt@v1
+lib/sub/blob.bin@v1
+who.exe@v1
+lib/notes.txt@v1
+lib/sub/blob.bin@v1
+== show
+name     p
+default  v1
+tags     v1
+entries  4
+blocks   4
+path     lib/sub/blob.bin
+tag      v1
+dest     {cache}
+as       {path}
+run      auto
+entry    -
+check    size
+src      -
+block    3
+method   cab
+size     1024
+sha256   fc81796c6fd146c9b92eb598356b2a37a1dd76b02a40e1af497662a6a8efef4d
+== cat
+line one!
+
+  indented %PATH% ^caret & amp
+== x
+lib/notes.txt@v1
+lib/sub/blob.bin@v1
+ok blob extracted as packed 
+ok text extracted as packed 
+== verify
+all blocks match
+rc 0
+== run
+hello, args: 2
+first: a1
+rc 7
+hello, args: 1
+first: again
+rc 7
+== where
+W\appdata\batpak\p\v1\hi.vbs
+W\appdata\batpak\p\v1\lib\notes.txt
+W\appdata\batpak\p\v1\lib\sub\blob.bin
+W\appdata\batpak\p\v1\who.exe
+== cache
+verify rc 0
+ok blob cached as packed 
+== info
+name     p
+default  v1
+  hi.vbs@v1
+  lib/notes.txt@v1
+  lib/sub/blob.bin@v1
+  who.exe@v1
+== run an exe entry
+rc 0
+== errors
+batpak: who.exe@v1 exists; use -y to replace it, or update
+rc 4
+batpak: nothing matches no entry
+rc 1
+batpak: unknown command 'frob'
+Try 'batpak --help' for more information.
+rc 2
+rc 1
+rc 2

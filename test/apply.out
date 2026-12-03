@@ -1,0 +1,68 @@
+== apply to a new pack
+added bin/ash.vbs@v0.3.0
+added lib/a.txt@v0.3.0
+added lib/sub/b.txt@v0.3.0
+added tool.bin@v0.2.0
+rc 0
+bin/ash.vbs@v0.3.0
+lib/a.txt@v0.3.0
+lib/sub/b.txt@v0.3.0
+tool.bin@v0.2.0
+  v0.2.0 (1 entries)
+* v0.3.0 (3 entries)
+== ini
+name=ash
+default=v0.3.0
+
+[bin/ash.vbs@v0.3.0]
+src=src/ash.vbs
+save-src=1
+method=text
+dest={cache}
+as={path}
+run=cscript
+check=size
+entry=1
+
+[lib/a.txt@v0.3.0]
+method=text
+dest={cache}
+as={path}
+run=auto
+check=size
+
+[lib/sub/b.txt@v0.3.0]
+method=text
+dest={cache}
+as={path}
+run=auto
+check=size
+
+[tool.bin@v0.2.0]
+method=raw
+dest={cache}
+as={path}
+run=auto
+check=size
+== apply the printed manifest: nothing changes
+entries  4
+blocks   4
+rc 0
+entries  4
+blocks   4
+== drop a section, change a property
+added bin/ash.vbs@v0.3.0
+added lib/a.txt@v0.3.0
+added lib/sub/b.txt@v0.3.0
+removed tool.bin@v0.2.0
+rc 0
+* v0.3.0 (3 entries)
+check    hash
+ash works
+rc 0
+== errors
+batpak: [nosuch.txt@v1]: no such entry, and no src to add it from
+rc 1
+batpak: [notag.txt]: a section is PATH@TAG
+Try 'batpak --help' for more information.
+rc 2
